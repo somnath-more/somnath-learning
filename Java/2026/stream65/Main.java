@@ -182,21 +182,21 @@ public class Main {
         // 37. Collect Nested Map by Grouping
         // Question: Group employees by department and then by age.
 
-        List<Employee> employees = Arrays.asList(
-                new Employee("Alice", "HR", 25),
-                new Employee("Bob", "IT", 30),
-                new Employee("Charlie", "HR", 30),
-                new Employee("Somanth", "HR", 30),
+        // List<Employee> employees = Arrays.asList(
+        //         new Employee("Alice", "HR", 25),
+        //         new Employee("Bob", "IT", 30),
+        //         new Employee("Charlie", "HR", 30),
+        //         new Employee("Somanth", "HR", 30),
 
-                new Employee("Dave", "IT", 25));
-        employees.stream().collect(Collectors.groupingBy(e -> e.department, Collectors.groupingBy(e -> e.age)))
-                .forEach((department, ageMap) -> {
-                    System.out.println("Department: " + department);
-                    ageMap.forEach((age, empList) -> {
-                        System.out.println("  Age: " + age);
-                        empList.forEach(emp -> System.out.println("    Employee: " + emp.name));
-                    });
-                });
+        //         new Employee("Dave", "IT", 25));
+        // employees.stream().collect(Collectors.groupingBy(e -> e.department, Collectors.groupingBy(e -> e.age)))
+        //         .forEach((department, ageMap) -> {
+        //             System.out.println("Department: " + department);
+        //             ageMap.forEach((age, empList) -> {
+        //                 System.out.println("  Age: " + age);
+        //                 empList.forEach(emp -> System.out.println("    Employee: " + emp.name));
+        //             });
+        //         });
 
         // Hello
         System.out.println("Hello, World!");
@@ -431,10 +431,67 @@ public class Main {
 //         .collect(Collectors.toList());
 //         System.out.println(digitSums);
 // Return distinct names in lowercase, sorted alphabetically.
-List<String> names = Arrays.asList("Rahul", "rahul", "NEHA", "Neha", "Amit");
-List<String> result =names.stream().map(String::toLowerCase).distinct().sorted().collect(Collectors.toList());
+// List<String> names = Arrays.asList("Rahul", "rahul", "NEHA", "Neha", "Amit");
+// List<String> result =names.stream().map(String::toLowerCase).distinct().sorted().collect(Collectors.toList());
 
-System.out.println(result); 
+// System.out.println(result); 
+
+// Day 12:
+// List<Employee> employees = Arrays.asList(
+//     new Employee("Amit", "IT", 45000),
+//     new Employee("Neha", "HR", 55000),
+//     new Employee("Rohan", "IT", 72000),
+//     new Employee("Priya", "Finance", 60000),
+//     new Employee("Karan", "HR", 72000)
+// );
+// List<Employee> result=employees.stream().filter(e->e.salary()>70000).toList();
+// System.out.println("Result"+result);
+
+// q2
+List<Integer> numbers = Arrays.asList(10, 15, 20, 25, 30, 35, 40);
+// List<Integer> result=numbers.stream().filter(n->n%2==0).map(n->n*n).toList();
+
+// System.out.println("Result"+result);
+// q3
+// List<Double> salaries = Arrays.asList(
+//     45000.0, 55000.0, 72000.0, 60000.0, 72000.0, 85000.0
+// );
+
+// List<Integer> result=numbers.stream().sorted(Comparator.reverseOrder()).skip(1).limit(1).toList();
+// System.out.println("Result"+result);
+
+// q4
+List<Employee> employees = Arrays.asList(
+    new Employee("Amit", "IT", 45000),
+    new Employee("Neha", "HR", 55000),
+    new Employee("Rohan", "IT", 72000),
+    new Employee("Priya", "Finance", 60000),
+    new Employee("Karan", "HR", 72000),
+    new Employee("Meera", "Finance", 65000)
+);
+Map<String, Long> countDepartment = employees.stream()
+        .collect(Collectors.groupingBy(
+            e -> e.department(),
+            Collectors.counting()
+        ));
+
+System.out.println("Result: " + countDepartment);
+
+// q5
+List<Product> products = Arrays.asList(
+    new Product("Laptop", 75000),
+    new Product("Mobile", 35000),
+    new Product("Headphones", 5000),
+    new Product("Smart Watch", 12000),
+    new Product("Tablet", 28000)
+);
+       List<Product> result = products.stream()
+                .sorted(Comparator.comparingDouble(Product::price)
+                        .reversed())
+                .limit(3)
+                .toList();
+
+
 
 
 
@@ -446,17 +503,19 @@ System.out.println(result);
 
 
     public record Transaction(String id, String accountId, BigDecimal amount) {}
+record Product(String name, double price) {}
+//     public static class Employee {
+//         String name, department;
+//         int salary;
 
-    public static class Employee {
-        String name, department;
-        int age;
+//         Employee(String name, String department, int salary) {
+//             this.name = name;
+//             this.department = department;
+//             this.salary = salary;
+//         }
+//     }
+    public record Employee(String name, String department, int salary) {}
 
-        Employee(String name, String department, int age) {
-            this.name = name;
-            this.department = department;
-            this.age = age;
-        }
-    }
     
 
 
