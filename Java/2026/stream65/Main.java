@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.Optional;
 class Student {
     String name;
     int score;
@@ -494,73 +495,142 @@ public class Main {
                 //Day 13
 //          Q1
 // Find the average salary of employees.
-         List<Employee> employees = Arrays.asList(
-                    new Employee("Amit", "IT", 45000),
-                    new Employee("Neha", "HR", 55000),
-                    new Employee("Rohan", "IT", 72000),
-                    new Employee("Priya", "Finance", 60000),
-                    new Employee("Karan", "HR", 72000)
-                ); 
-employees.stream().mapToInt(Employee::salary).average().ifPresent(avg -> System.out.println("Average Salary: " + avg));
+//          List<Employee> employees = Arrays.asList(
+//                     new Employee("Amit", "IT", 45000),
+//                     new Employee("Neha", "HR", 55000),
+//                     new Employee("Rohan", "IT", 72000),
+//                     new Employee("Priya", "Finance", 60000),
+//                     new Employee("Karan", "HR", 72000)
+//                 ); 
+// employees.stream().mapToInt(Employee::salary).average().ifPresent(avg -> System.out.println("Average Salary: " + avg));
 // Q2
 // Find the top three highest-priced products.
-   List<Product> products = Arrays.asList(
-    new Product("Laptop", 75000),
-    new Product("Mobile", 35000),
-    new Product("Headphones", 5000),
-    new Product("Smart Watch", 12000),
-    new Product("Tablet", 28000)
-); 
-products.stream().sorted(Comparator.comparingDouble(Product::price).reversed()).limit(3).forEach(p -> System.out.println("Product: " + p.name() + ", Price: " + p.price()));    
+//    List<Product> products = Arrays.asList(
+//     new Product("Laptop", 75000),
+//     new Product("Mobile", 35000),
+//     new Product("Headphones", 5000),
+//     new Product("Smart Watch", 12000),
+//     new Product("Tablet", 28000)
+// ); 
+// products.stream().sorted(Comparator.comparingDouble(Product::price).reversed()).limit(3).forEach(p -> System.out.println("Product: " + p.name() + ", Price: " + p.price()));    
 
 // Q3
 // Find the employees whose salary is greater than 60,000.
-List<Employee> employees1 = Arrays.asList(
-    new Employee("Amit", "IT", 45000),
-    new Employee("Neha", "HR", 55000),
-    new Employee("Rohan", "IT", 72000),
-    new Employee("Priya", "Finance", 60000),
-    new Employee("Karan", "HR", 72000)
-);
-employees1.stream().filter(e -> e.salary() > 60000).forEach(e -> System.out.println("Employee: " + e.name() + ", Salary: " + e.salary()));
+// List<Employee> employees1 = Arrays.asList(
+//     new Employee("Amit", "IT", 45000),
+//     new Employee("Neha", "HR", 55000),
+//     new Employee("Rohan", "IT", 72000),
+//     new Employee("Priya", "Finance", 60000),
+//     new Employee("Karan", "HR", 72000)
+// );
+// employees1.stream().filter(e -> e.salary() > 60000).forEach(e -> System.out.println("Employee: " + e.name() + ", Salary: " + e.salary()));
 
 // Q4
 // Group employees by department and calculate the average salary for each department.
 
-List<Employee> employees2 = Arrays.asList(
-    new Employee("Amit", "IT", 45000),
-    new Employee("Neha", "HR", 55000),
-    new Employee("Rohan", "IT", 72000),
-    new Employee("Priya", "Finance", 60000),
-    new Employee("Karan", "HR", 72000),
-    new Employee("Meera", "Finance", 65000)
-);
-Map<String, Double> averageSalaryByDepartment = employees2.stream()
-        .collect(Collectors.groupingBy(
-            Employee::department,
-            Collectors.averagingInt(Employee::salary)
-        ));
-averageSalaryByDepartment.forEach((department, avgSalary) -> System.out.println("Department: " + department + ", Average Salary: " + avgSalary));
+// List<Employee> employees2 = Arrays.asList(
+//     new Employee("Amit", "IT", 45000),
+//     new Employee("Neha", "HR", 55000),
+//     new Employee("Rohan", "IT", 72000),
+//     new Employee("Priya", "Finance", 60000),
+//     new Employee("Karan", "HR", 72000),
+//     new Employee("Meera", "Finance", 65000)
+// );
+// Map<String, Double> averageSalaryByDepartment = employees2.stream()
+//         .collect(Collectors.groupingBy(
+//             Employee::department,
+//             Collectors.averagingInt(Employee::salary)
+//         ));
+// averageSalaryByDepartment.forEach((department, avgSalary) -> System.out.println("Department: " + department + ", Average Salary: " + avgSalary));
 
 // Q5
 // Calculate the total transaction amount for each account.
 
-List<Transaction> transactions = Arrays.asList(
-    new Transaction("T1", "A101", new BigDecimal("1500")),
-    new Transaction("T2", "A102", new BigDecimal("3000")),
-    new Transaction("T3", "A101", new BigDecimal("2500")),
-    new Transaction("T4", "A103", new BigDecimal("1000"))
-);
-transactions.stream()
-        .collect(Collectors.groupingBy(
-            Transaction::accountId,
-            Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
-        ))
-        .forEach((accountId, totalAmount) -> System.out.println("Account: " + accountId + ", Total Amount: " + totalAmount));           
+// List<Transaction> transactions = Arrays.asList(
+//     new Transaction("T1", "A101", new BigDecimal("1500")),
+//     new Transaction("T2", "A102", new BigDecimal("3000")),
+//     new Transaction("T3", "A101", new BigDecimal("2500")),
+//     new Transaction("T4", "A103", new BigDecimal("1000"))
+// );
+// transactions.stream()
+//         .collect(Collectors.groupingBy(
+//             Transaction::accountId,
+//             Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
+//         ))
+//         .forEach((accountId, totalAmount) -> System.out.println("Account: " + accountId + ", Total Amount: " + totalAmount));  
+        
+                List<Employee> employees = Arrays.asList(
+            new Employee("Amit", "IT", 45000),
+            new Employee("Neha", "HR", 55000),
+            new Employee("Rohan", "IT", 72000),
+            new Employee("Priya", "Finance", 60000),
+            new Employee("Karan", "HR", 72000),
+            new Employee("Meera", "Finance", 65000)
+        );
 
+        // day 14
+
+        // q1: Group employees by department and find the highest-paid employee in each department.
+        Map<String, Employee> highestPaidByDepartment = employees.stream()
+                .collect(Collectors.groupingBy(
+                    Employee::department,
+                    Collectors.collectingAndThen(
+                        Collectors.maxBy(Comparator.comparingInt(Employee::salary)),
+                        Optional::get
+                    )
+                ));
+        System.out.println("Highest Paid by Department:");
+        highestPaidByDepartment.forEach((department, employee) ->
+            System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
+        );
+
+        //  q2:Find all account IDs having a total transaction amount greater than 2000.
+                List<Transaction> transactions = Arrays.asList(
+            new Transaction("T1", "A101", new BigDecimal("1500")),
+            new Transaction("T2", "A102", new BigDecimal("3000")),
+            new Transaction("T3", "A101", new BigDecimal("2500")),
+            new Transaction("T4", "A103", new BigDecimal("1000")),
+            new Transaction("T5", "A102", new BigDecimal("1200"))
+        );
+        transactions.stream()
+                .collect(Collectors.groupingBy(
+                    Transaction::accountId,
+                    Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
+                ))
+                .entrySet().stream()
+                .filter(entry -> entry.getValue().compareTo(new BigDecimal("2000")) > 0)
+                .forEach(entry -> System.out.println("Account: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
+
+
+                // q3: Find the average transaction amount for each account.
+        transactions.stream()
+                .collect(Collectors.groupingBy(
+                    Transaction::accountId,
+                    Collectors.averagingDouble(t -> t.amount().doubleValue())
+                ))
+                .forEach((accountId, avgAmount) -> System.out.println("Account: " + accountId + ", Average Amount: " + avgAmount));
+
+                // q4: Find the product with the highest price.
+        List<Product> products = Arrays.asList(
+            new Product("Laptop", 75000),
+            new Product("Mobile", 35000),
+            new Product("Headphones", 5000),
+            new Product("Smart Watch", 12000),
+            new Product("Tablet", 28000)
+        );
+        products.stream()
+                .max(Comparator.comparingDouble(Product::price))
+                .ifPresent(product -> System.out.println("Product with Highest Price: " + product.name() + ", Price: " + product.price()));
     
-
-    }
+        
+        // q5: Find the total salary of employees in each department.
+        employees.stream()
+                .collect(Collectors.groupingBy(
+                    Employee::department,
+                    Collectors.summingInt(Employee::salary)
+                ))
+                .forEach((department, totalSalary) -> System.out.println("Department: " + department + ", Total Salary: " + totalSalary));      
+        }
 
 
     public record Transaction(String id, String accountId, BigDecimal amount) {}
