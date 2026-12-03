@@ -571,18 +571,18 @@ public class Main {
         // day 14
 
         // q1: Group employees by department and find the highest-paid employee in each department.
-        Map<String, Employee> highestPaidByDepartment = employees.stream()
-                .collect(Collectors.groupingBy(
-                    Employee::department,
-                    Collectors.collectingAndThen(
-                        Collectors.maxBy(Comparator.comparingInt(Employee::salary)),
-                        Optional::get
-                    )
-                ));
-        System.out.println("Highest Paid by Department:");
-        highestPaidByDepartment.forEach((department, employee) ->
-            System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
-        );
+        // Map<String, Employee> highestPaidByDepartment = employees.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Employee::department,
+        //             Collectors.collectingAndThen(
+        //                 Collectors.maxBy(Comparator.comparingInt(Employee::salary)),
+        //                 Optional::get
+        //             )
+        //         ));
+        // System.out.println("Highest Paid by Department:");
+        // highestPaidByDepartment.forEach((department, employee) ->
+        //     System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
+        // );
 
         //  q2:Find all account IDs having a total transaction amount greater than 2000.
                 List<Transaction> transactions = Arrays.asList(
@@ -592,49 +592,99 @@ public class Main {
             new Transaction("T4", "A103", new BigDecimal("1000")),
             new Transaction("T5", "A102", new BigDecimal("1200"))
         );
-        transactions.stream()
-                .collect(Collectors.groupingBy(
-                    Transaction::accountId,
-                    Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
-                ))
-                .entrySet().stream()
-                .filter(entry -> entry.getValue().compareTo(new BigDecimal("2000")) > 0)
-                .forEach(entry -> System.out.println("Account: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
+        // transactions.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Transaction::accountId,
+        //             Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
+        //         ))
+        //         .entrySet().stream()
+        //         .filter(entry -> entry.getValue().compareTo(new BigDecimal("2000")) > 0)
+        //         .forEach(entry -> System.out.println("Account: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
 
 
                 // q3: Find the average transaction amount for each account.
-        transactions.stream()
-                .collect(Collectors.groupingBy(
-                    Transaction::accountId,
-                    Collectors.averagingDouble(t -> t.amount().doubleValue())
-                ))
-                .forEach((accountId, avgAmount) -> System.out.println("Account: " + accountId + ", Average Amount: " + avgAmount));
+        // transactions.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Transaction::accountId,
+        //             Collectors.averagingDouble(t -> t.amount().doubleValue())
+        //         ))
+        //         .forEach((accountId, avgAmount) -> System.out.println("Account: " + accountId + ", Average Amount: " + avgAmount));
 
                 // q4: Find the product with the highest price.
-        List<Product> products = Arrays.asList(
-            new Product("Laptop", 75000),
-            new Product("Mobile", 35000),
-            new Product("Headphones", 5000),
-            new Product("Smart Watch", 12000),
-            new Product("Tablet", 28000)
-        );
-        products.stream()
-                .max(Comparator.comparingDouble(Product::price))
-                .ifPresent(product -> System.out.println("Product with Highest Price: " + product.name() + ", Price: " + product.price()));
+        // List<Product> products = Arrays.asList(
+        //     new Product("Laptop", 75000),
+        //     new Product("Mobile", 35000),
+        //     new Product("Headphones", 5000),
+        //     new Product("Smart Watch", 12000),
+        //     new Product("Tablet", 28000)
+        // );
+        // products.stream()
+        //         .max(Comparator.comparingDouble(Product::price))
+        //         .ifPresent(product -> System.out.println("Product with Highest Price: " + product.name() + ", Price: " + product.price()));
     
         
         // q5: Find the total salary of employees in each department.
-        employees.stream()
+        // employees.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Employee::department,
+        //             Collectors.summingInt(Employee::salary)
+        //         ))
+        //         .forEach((department, totalSalary) -> System.out.println("Department: " + department + ", Total Salary: " + totalSalary));      
+        // }
+
+        // day 15
+        // q1 : Find the employee with the lowest salary in each department.
+        Map<String, Employee> lowestPaidByDepartment = employees.stream()
                 .collect(Collectors.groupingBy(
                     Employee::department,
-                    Collectors.summingInt(Employee::salary)
-                ))
-                .forEach((department, totalSalary) -> System.out.println("Department: " + department + ", Total Salary: " + totalSalary));      
-        }
+                    Collectors.collectingAndThen(
+                        Collectors.minBy(Comparator.comparingInt(Employee::salary)),
+                        Optional::get
+                    )
+                ));
+        System.out.println("Lowest Paid by Department:");
+        lowestPaidByDepartment.forEach((department, employee) ->
+            System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
+        );
+
+        // q2 : Find the total number of transactions for each account.
+        Map<String, Long> transactionCountByAccount = transactions.stream()
+                .collect(Collectors.groupingBy(
+                    Transaction::accountId,
+                    Collectors.counting()
+                ));
+        System.out.println("Transaction Count by Account:");
+        transactionCountByAccount.forEach((accountId, count) ->
+            System.out.println("Account: " + accountId + ", Transaction Count: " + count)
+        );
+        // q3 : Find the product with the lowest price.
+        employees.stream()
+                .min(Comparator.comparingInt(Employee::salary))
+                .ifPresent(employee -> System.out.println("Employee with Lowest Salary: " + employee.name() + ", Salary: " + employee.salary()));
+        // q4 : Find the average salary of employees in each department.
+        Map<String, Double> averageSalaryByDepartment = employees.stream()
+                .collect(Collectors.groupingBy(
+                    Employee::department,
+                    Collectors.averagingInt(Employee::salary)
+                ));
+        System.out.println("Average Salary by Department:");
+        averageSalaryByDepartment.forEach((department, avgSalary) ->
+            System.out.println("Department: " + department + ", Average Salary: " + avgSalary)
+        );
+        // q5 : Find the account with the highest total transaction amount.
+        Map<String, BigDecimal> totalAmountByAccount = transactions.stream()
+                .collect(Collectors.groupingBy(
+                    Transaction::accountId,
+                    Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
+                ));
+        totalAmountByAccount.entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .ifPresent(entry -> System.out.println("Account with Highest Total Amount: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
+    }
 
 
     public record Transaction(String id, String accountId, BigDecimal amount) {}
-record Product(String name, double price) {}
+    public record Product(String name, double price) {}
 //     public static class Employee {
 //         String name, department;
 //         int salary;
