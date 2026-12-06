@@ -634,52 +634,110 @@ public class Main {
 
         // day 15
         // q1 : Find the employee with the lowest salary in each department.
-        Map<String, Employee> lowestPaidByDepartment = employees.stream()
-                .collect(Collectors.groupingBy(
-                    Employee::department,
-                    Collectors.collectingAndThen(
-                        Collectors.minBy(Comparator.comparingInt(Employee::salary)),
-                        Optional::get
-                    )
-                ));
-        System.out.println("Lowest Paid by Department:");
-        lowestPaidByDepartment.forEach((department, employee) ->
-            System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
-        );
+        // Map<String, Employee> lowestPaidByDepartment = employees.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Employee::department,
+        //             Collectors.collectingAndThen(
+        //                 Collectors.minBy(Comparator.comparingInt(Employee::salary)),
+        //                 Optional::get
+        //             )
+        //         ));
+        // System.out.println("Lowest Paid by Department:");
+        // lowestPaidByDepartment.forEach((department, employee) ->
+        //     System.out.println("Department: " + department + ", Employee: " + employee.name() + ", Salary: " + employee.salary())
+        // );
 
         // q2 : Find the total number of transactions for each account.
-        Map<String, Long> transactionCountByAccount = transactions.stream()
-                .collect(Collectors.groupingBy(
-                    Transaction::accountId,
-                    Collectors.counting()
-                ));
-        System.out.println("Transaction Count by Account:");
-        transactionCountByAccount.forEach((accountId, count) ->
-            System.out.println("Account: " + accountId + ", Transaction Count: " + count)
-        );
+        // Map<String, Long> transactionCountByAccount = transactions.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Transaction::accountId,
+        //             Collectors.counting()
+        //         ));
+        // System.out.println("Transaction Count by Account:");
+        // transactionCountByAccount.forEach((accountId, count) ->
+        //     System.out.println("Account: " + accountId + ", Transaction Count: " + count)
+        // );
         // q3 : Find the product with the lowest price.
-        employees.stream()
-                .min(Comparator.comparingInt(Employee::salary))
-                .ifPresent(employee -> System.out.println("Employee with Lowest Salary: " + employee.name() + ", Salary: " + employee.salary()));
+        // employees.stream()
+        //         .min(Comparator.comparingInt(Employee::salary))
+        //         .ifPresent(employee -> System.out.println("Employee with Lowest Salary: " + employee.name() + ", Salary: " + employee.salary()));
         // q4 : Find the average salary of employees in each department.
-        Map<String, Double> averageSalaryByDepartment = employees.stream()
-                .collect(Collectors.groupingBy(
-                    Employee::department,
-                    Collectors.averagingInt(Employee::salary)
-                ));
-        System.out.println("Average Salary by Department:");
-        averageSalaryByDepartment.forEach((department, avgSalary) ->
-            System.out.println("Department: " + department + ", Average Salary: " + avgSalary)
-        );
+        // Map<String, Double> averageSalaryByDepartment = employees.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Employee::department,
+        //             Collectors.averagingInt(Employee::salary)
+        //         ));
+        // System.out.println("Average Salary by Department:");
+        // averageSalaryByDepartment.forEach((department, avgSalary) ->
+        //     System.out.println("Department: " + department + ", Average Salary: " + avgSalary)
+        // );
         // q5 : Find the account with the highest total transaction amount.
-        Map<String, BigDecimal> totalAmountByAccount = transactions.stream()
-                .collect(Collectors.groupingBy(
-                    Transaction::accountId,
-                    Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
-                ));
-        totalAmountByAccount.entrySet().stream()
-                .max(Map.Entry.comparingByValue())
-                .ifPresent(entry -> System.out.println("Account with Highest Total Amount: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
+        // Map<String, BigDecimal> totalAmountByAccount = transactions.stream()
+        //         .collect(Collectors.groupingBy(
+        //             Transaction::accountId,
+        //             Collectors.mapping(Transaction::amount, Collectors.reducing(BigDecimal.ZERO, BigDecimal::add))
+        //         ));
+        // totalAmountByAccount.entrySet().stream()
+        //         .max(Map.Entry.comparingByValue())
+        //         .ifPresent(entry -> System.out.println("Account with Highest Total Amount: " + entry.getKey() + ", Total Amount: " + entry.getValue()));
+   
+
+            // Day 16:
+            // q1 : Find the employee with the highest salary in each department.
+            // change question 
+            // 1. Find the Sum of All Elements in a List
+            List<Integer>  list=List.of(1,2,3,4,5);
+            // int sum=list.stream().mapToInt(Integer::intValue).sum();
+            // System.out.println("Sum : "+sum);
+            // 2. Find the Product of All Elements in a List
+            int product=list.stream().reduce(1,(a,b)->a*b);
+            // System.out.println("Product : "+product);
+            // 3. Find the Average of All Elements in a List
+            // double average=list.stream().mapToInt(Integer::intValue).average().orElse(0);
+            // System.out.println("Average : "+average);
+
+            // 4. Find the Maximum Element in a List
+            // int maxElement=list.stream().max(Integer::compare).orElse(0);
+            // System.out.println("MAximum : "+maxElement);
+
+            // 5. Find the Minimum Element in a List
+            // int minElement=list.stream().min(Integer::compare).orElse(0);
+            // System.out.println("Minimum : "+minElement);
+
+
+            // 6 .  Count the Number of Elements in a List
+        //     long countElement=list.stream().count();
+        //     System.out.println("Count element : "+countElement);
+            // 7. Check if a List Contains a Specific Element
+        //     int specific=3;
+        //     boolean isContain=list.stream().anyMatch(l->l==3);
+        //     System.out.println("Specific element : "+isContain);
+            // 8. Filter Out Even Numbers from a List
+        //     List<Integer> evenNumbers = numbers.stream().filter(n->n%2==0).collect(Collectors.toList());
+            // 9. Convert a List of Strings to Uppercase
+            List<String> words = List.of("hello", "world");
+        //     List<String> upperCaseWords = words.stream().map(String::toUpperCase).collect(Collectors.toList());
+        //     System.out.println(upperCaseWords);
+            // 10. Convert a List of Integers to Their Squares
+        //     List<Integer> evenSquare=list.stream().map(l->l*l).toList();
+        //     System.out.println(evenSquare);
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
 
