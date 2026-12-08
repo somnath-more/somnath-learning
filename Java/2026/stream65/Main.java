@@ -7,6 +7,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.IntStream;
+
+
 class Student {
     String name;
     int score;
@@ -704,7 +707,7 @@ public class Main {
             // int minElement=list.stream().min(Integer::compare).orElse(0);
             // System.out.println("Minimum : "+minElement);
 
-
+// Day 17 :
             // 6 .  Count the Number of Elements in a List
         //     long countElement=list.stream().count();
         //     System.out.println("Count element : "+countElement);
@@ -721,7 +724,60 @@ public class Main {
             // 10. Convert a List of Integers to Their Squares
         //     List<Integer> evenSquare=list.stream().map(l->l*l).toList();
         //     System.out.println(evenSquare);
-        
+
+        // day 18
+
+        // 12. Find the First Element in a List
+        int firstElement=list.stream().findFirst().orElse(0);
+        // System.out.println("Fist Element :"+firstElement);
+    // 13. 
+        int lastElement=list.stream().reduce((a,b) ->b).orElse(0);
+
+        System.out.println("Last Element :"+lastElement);
+        // 15. Check if Any Element in a List Satisfies a Condition
+                boolean anyMatchElement=list.stream().anyMatch(a ->a%2==0);
+
+        System.out.println("Any Match Element :"+anyMatchElement);
+             // 16. Check if All Element in a List Satisfies a Condition
+                boolean allMatchElement=list.stream().allMatch(a ->a%2==0);
+
+        System.out.println("All Match Element :"+allMatchElement);
+
+        // 16. Remove Duplicate Elements from a List
+        // List<Integer> numbers = List.of(1, 2, 2, 3, 4, 4, 5);
+// List<Integer> uniqueNumbers = numbers.stream()
+//     .distinct()
+//     .collect(Collectors.toList());
+// System.out.println("Unique Numbers: " + uniqueNumbers);
+
+// Day 19
+// 20. Sort a List of Strings by Their Length
+List<String> words1 = List.of("apple", "banana", "kiwi");
+List<String> sortListByLength = words1.stream().sorted(Comparator.comparingInt(String::length)).toList();
+System.out.println("sortListByLength: " + sortListByLength);
+
+// 21.21. Find the Sum of Digits of a Number
+int number = 12345;
+int sum = String.valueOf(number).chars().map(Character::getNumericValue).sum();
+System.out.println("Sum of : " + sum);
+
+// 22. Find the Factorial of a Number
+int number1 = 5;
+int factorial = IntStream.rangeClosed(1, number1).reduce(1,(a,b)->a*b);
+System.out.println("factoria : " + factorial);
+
+
+// 23. Find the Second-Largest Element in a List
+
+List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+int secondLargest = numbers.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(0);
+System.out.println("secondLargest: " + secondLargest);
+
+// 24. Find the Second-Smallest Element in a List
+int secondSmallest = numbers.stream().sorted().skip(1).findFirst().orElse(0);
+// System.out.println("secondSmallest: " + secondSmallest);
+       
+
 
 
 
