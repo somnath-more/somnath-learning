@@ -718,7 +718,7 @@ public class Main {
             // 8. Filter Out Even Numbers from a List
         //     List<Integer> evenNumbers = numbers.stream().filter(n->n%2==0).collect(Collectors.toList());
             // 9. Convert a List of Strings to Uppercase
-            List<String> words = List.of("hello", "world");
+            // List<String> words = List.of("hello", "world");
         //     List<String> upperCaseWords = words.stream().map(String::toUpperCase).collect(Collectors.toList());
         //     System.out.println(upperCaseWords);
             // 10. Convert a List of Integers to Their Squares
@@ -752,32 +752,60 @@ public class Main {
 
 // Day 19
 // 20. Sort a List of Strings by Their Length
-List<String> words1 = List.of("apple", "banana", "kiwi");
-List<String> sortListByLength = words1.stream().sorted(Comparator.comparingInt(String::length)).toList();
-System.out.println("sortListByLength: " + sortListByLength);
+// List<String> words1 = List.of("apple", "banana", "kiwi");
+// List<String> sortListByLength = words1.stream().sorted(Comparator.comparingInt(String::length)).toList();
+// System.out.println("sortListByLength: " + sortListByLength);
 
 // 21.21. Find the Sum of Digits of a Number
 int number = 12345;
 int sum = String.valueOf(number).chars().map(Character::getNumericValue).sum();
-System.out.println("Sum of : " + sum);
+// System.out.println("Sum of : " + sum);
 
 // 22. Find the Factorial of a Number
 int number1 = 5;
 int factorial = IntStream.rangeClosed(1, number1).reduce(1,(a,b)->a*b);
-System.out.println("factoria : " + factorial);
+// System.out.println("factoria : " + factorial);
 
 
 // 23. Find the Second-Largest Element in a List
 
 List<Integer> numbers = List.of(1, 2, 3, 4, 5);
 int secondLargest = numbers.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(0);
-System.out.println("secondLargest: " + secondLargest);
+// System.out.println("secondLargest: " + secondLargest);
 
 // 24. Find the Second-Smallest Element in a List
 int secondSmallest = numbers.stream().sorted().skip(1).findFirst().orElse(0);
 // System.out.println("secondSmallest: " + secondSmallest);
-       
 
+/// Day 20 : Third Highest Number2
+///
+int thirdLargest=numbers.stream().sorted(Comparator.reverseOrder()).skip(2).findFirst().orElse(0);
+System.out.println("Third : "+thirdLargest);
+// 26. Find the Shortest String in a List
+// 26. Find the Shortest String in a List
+List<String> words = List.of("apple", "banana", "kiwi");
+String shortest = words.stream().min(Comparator.comparingInt(String::length)).orElse("");
+System.out.println("Shortest : "+shortest);
+
+// 27. 27. Group a List of Strings by Their Length
+Map<Integer, List<String>> groupedByLength = words.stream().collect(Collectors.groupingBy(String::length));
+System.out.println("GroupedByLength : "+groupedByLength);
+
+// 28 :
+List<Person> people= List.of(
+     new Person("Alice", 25),
+    new Person("Bob", 30),
+   new Person("Charlie", 25)
+);
+
+Map<Integer,List<Person>> groupingByAge=people.stream().collect(Collectors.groupingBy(Person::age));
+System.out.println("Grouped by Age: " + groupingByAge);
+// 29. Partition a List of Integers into Even and Odd Numbers
+Map<Boolean,List<Integer>> partitioningByEvenAndOdd=numbers.stream().collect(Collectors.partitioningBy(n->n%2==0));
+System.out.println( "Partitioning By Even And Odd Age: " + partitioningByEvenAndOdd);
+
+
+// day 26 : going one
 
 
 
@@ -795,6 +823,7 @@ int secondSmallest = numbers.stream().sorted().skip(1).findFirst().orElse(0);
 
 
     }
+    public record Person(String name,int age){}
 
 
     public record Transaction(String id, String accountId, BigDecimal amount) {}
