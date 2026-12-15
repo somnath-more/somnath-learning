@@ -1,10 +1,12 @@
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.math.BigDecimal;
 import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.function.Function;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
@@ -963,6 +965,30 @@ public class Main {
         System.out.println("Reverses String : " + reversed);
 
         // Day 29
+
+        // Day-20 
+        // 14 Dec
+        // 41. Find the Most Frequent Element in a List
+        List<String> words1 = List.of("apple", "banana", "apple", "orange", "banana", "apple");
+String mostFrequent = words.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().stream()
+.max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+System.out.println("MostFrequent Words : "+mostFrequent);
+
+ // 43. Find the First Non-Repeated Character in a String
+
+// Solution:
+
+String input12 = "hello";
+Character firstNonRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()==1)
+    .map(Map.Entry::getKey).findFirst().orElse(null);
+System.out.println("First Non-Repeated Character: " + firstNonRepeated);
+
+// 44 . 44. Find the First Repeated Character in a String
+Character firstRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()>1)
+    .map(Map.Entry::getKey).findFirst().orElse(null);
+System.out.println("First Non-Repeated Character: " + firstRepeated);
+
+
         
     }
 
