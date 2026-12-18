@@ -13,106 +13,159 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-
 public class StreamDec {
-     public static void main(String[] args) {
+    public static void main(String[] args) {
         // Day 31
         // I. 47. Generate the Fibonacci Sequence Using Streams
-        // Stream.iterate(new int[]{0,1}, fib ->new int[] {fib[1],fib[0]+fib[1]}).limit(10).map(fib->fib[0]).forEach(System.out::println);
+        // Stream.iterate(new int[]{0,1}, fib ->new int[]
+        // {fib[1],fib[0]+fib[1]}).limit(10).map(fib->fib[0]).forEach(System.out::println);
 
-        //II. 48. Generate a List of Random Numbers Using Streams
-        // List<Integer> randomList=Stream.generate(()->new Random().nextInt()).limit(10).toList();
+        // II. 48. Generate a List of Random Numbers Using Streams
+        // List<Integer> randomList=Stream.generate(()->new
+        // Random().nextInt()).limit(10).toList();
         // System.out.println(randomList);
-        //III. 49. Flatten a List of Lists into a Single List
+        // III. 49. Flatten a List of Lists into a Single List
         // List<List<Integer>> listOfLists = List.of(
-        //     List.of(1, 2, 3),
-        //     List.of(4, 5, 6),
-        //     List.of(7, 8, 9)
+        // List.of(1, 2, 3),
+        // List.of(4, 5, 6),
+        // List.of(7, 8, 9)
         // );
-        // List<Integer> flattened = listOfLists.stream().flatMap(List::stream).toList();
+        // List<Integer> flattened =
+        // listOfLists.stream().flatMap(List::stream).toList();
         // System.out.println("Flattened : "+flattened);
 
-        //IV .50. Find the Sum of All Even Numbers in a Nested List
+        // IV .50. Find the Sum of All Even Numbers in a Nested List
         // List<List<Integer>> listOfLists = List.of(
-        //     List.of(1, 2, 3),
-        //     List.of(4, 5, 6),
-        //     List.of(7, 8, 9)
+        // List.of(1, 2, 3),
+        // List.of(4, 5, 6),
+        // List.of(7, 8, 9)
         // );
-        //        int SumOfEven = listOfLists.stream().flatMap(List::stream).filter(el -> el%2==0).mapToInt(Integer::intValue).sum();
+        // int SumOfEven = listOfLists.stream().flatMap(List::stream).filter(el ->
+        // el%2==0).mapToInt(Integer::intValue).sum();
         // System.out.println("SumOfEven : "+SumOfEven);
 
         // v :52. Find the Longest Palindrome in a List of Strings
         // List<String> words = List.of("madam", "racecar", "apple", "banana", "level");
         // String longestPalindrome = words.stream()
-        //     .filter(word -> word.equals(new StringBuilder(word).reverse().toString())).max(Comparator.comparingInt(String::length)).orElse("");
+        // .filter(word -> word.equals(new
+        // StringBuilder(word).reverse().toString())).max(Comparator.comparingInt(String::length)).orElse("");
 
         // System.out.println("LongestPalindrome Length : " + longestPalindrome);
 
         // vi 53. Find the Shortest Palindrome in a List of Strings
         // String shortestPalindrome = words.stream()
-        //     .filter(word -> word.equals(new StringBuilder(word).reverse().toString())).max(Comparator.comparingInt(String::length)).orElse("");
+        // .filter(word -> word.equals(new
+        // StringBuilder(word).reverse().toString())).max(Comparator.comparingInt(String::length)).orElse("");
 
         // System.out.println("Shortest Palindrome Length : " + shortestPalindrome);
 
         // Day 32
         // 54. Find the Longest Word in a String
         // String input = "hello world this is a test";
-        // String longestWord = Arrays.stream(input.split(" ")).max(Comparator.comparingInt(String::length)).orElse("");
+        // String longestWord = Arrays.stream(input.split("
+        // ")).max(Comparator.comparingInt(String::length)).orElse("");
         // System.out.println(longestWord);
-        //2. 55 . 56. Find the Number of Words in a String
+        // 2. 55 . 56. Find the Number of Words in a String
         // String input1 = "hello world this is a test";
-        //  long wordCount = Arrays.stream(input1.split(" ")).count();
-        //3.  57. Find the Number of Lines in a File
+        // long wordCount = Arrays.stream(input1.split(" ")).count();
+        // 3. 57. Find the Number of Lines in a File
 
-
-       Path path = Paths.get("sample.txt");
-    //    long lineCount=Files.lines(path).count();
-    //    System.out.println("Line Count : "+ lineCount);
-       //4. 58. Find the Number of Characters in a File
-
+        // Path path = Paths.get("sample.txt");
+        // long lineCount=Files.lines(path).count();
+        // System.out.println("Line Count : "+ lineCount);
+        // 4. 58. Find the Number of Characters in a File
 
         // long charCount = Files.lines(path).flatMapToInt(String::chars).count();
         // System.out.println("Character Count: "+charCount);
 
         // 5. Find the Number of Words in a File
-        // long wordCount=Files.lines(path).flatMap(line->Arrays.stream(line.split(" "))).count();
+        // long wordCount=Files.lines(path).flatMap(line->Arrays.stream(line.split("
+        // "))).count();
         // System.out.println("WordCount"+wordCount);
 
         // Day : 33
         // 60. Find the Number of Unique Words in a File
-        // long uniqueWords=Files.lines(path).flatMap(line-> Arrays.stream(line.split(""))).distinct().count();
+        // long uniqueWords=Files.lines(path).flatMap(line->
+        // Arrays.stream(line.split(""))).distinct().count();
         // System.out.println("Unique Words : "+ uniqueWords);
         // 61 : 61. Process a CSV File and Calculate Aggregate Statistics
-        Map<String,Double> averageSalaryByDepartment=Files.lines(path)
-                               .skip(1).map(line->line.split(",")).collect(Collectors.groupingBy(
-                                fields->fields[1],Collectors.averagingDouble(fields->Double.parseDouble(fields[2]))
-                               ));
-        // System.out.println("Average Salary by Department: " + averageSalaryByDepartment);
-        //  63. Parse and Validate JSON Payloads
-        // String json = "[{\"name\":\"Alice\",\"age\":25},{\"name\":\"Bob\",\"age\":30}]";
-// 65. Process Large Datasets in Parallel
+        // Map<String,Double> averageSalaryByDepartment=Files.lines(path)
+        // .skip(1).map(line->line.split(",")).collect(Collectors.groupingBy(
+        // fields->fields[1],Collectors.averagingDouble(fields->Double.parseDouble(fields[2]))
+        // ));
+        // System.out.println("Average Salary by Department: " +
+        // averageSalaryByDepartment);
+        // 63. Parse and Validate JSON Payloads
+        // String json =
+        // "[{\"name\":\"Alice\",\"age\":25},{\"name\":\"Bob\",\"age\":30}]";
+        // 65. Process Large Datasets in Parallel
         // List<Integer> numbers=IntStream.rangeClosed(1,1000000 ).boxed()
-        //                              .collect(Collectors.toList());
+        // .collect(Collectors.toList());
         // long sum=numbers.parallelStream().mapToInt(Integer::intValue).sum();
-        // System.out.println("Sum:  "+sum);
+        // System.out.println("Sum: "+sum);
         // 66. Handle Exceptions in Streams
         // List<String> numbers = List.of("1", "2", "three", "4");
-    //    List<?>resultNumbers= numbers.stream().flatMap(num->{
-    //         try {
-    //             return Stream.of(Integer.parseInt(num));
-    //         } catch (NumberFormatException e) {
-    //             // TODO: handle exception
-    //             return Stream.empty();
-    //         }
-    //     }).collect(Collectors.toList());
-    //     System.out.println("Numbers :"+resultNumbers);
+        // List<?>resultNumbers= numbers.stream().flatMap(num->{
+        // try {
+        // return Stream.of(Integer.parseInt(num));
+        // } catch (NumberFormatException e) {
+        // // TODO: handle exception
+        // return Stream.empty();
+        // }
+        // }).collect(Collectors.toList());
+        // System.out.println("Numbers :"+resultNumbers);
 
         // 67. Use Custom Collectors to Calculate Statistics
-            List<Integer> numbers = List.of(1, 2, 3, 4, 5);
-            DoubleSummaryStatistics stats = numbers.stream().collect(Collectors.summarizingDouble(Integer::intValue));
-            System.out.println("Stats: "+stats);
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        // DoubleSummaryStatistics stats =
+        // numbers.stream().collect(Collectors.summarizingDouble(Integer::intValue));
+        // System.out.println("Stats: "+stats);
 
+        // Day :35
+        // 1. Print even numbers
+        List<Integer> numbers1 = Arrays.asList(3, 8, 1, 6, 10, 5);
+        // List<Integer> result= numbers1.stream().filter(n->n%2==0).toList();
+        // System.out.println("Test : "+result);
+        // 2. Convert names to uppercase
+        List<String> names = Arrays.asList("Maya", "Ravi", "Lina");
+        // List<Integer> result= names.stream().map(n->n.toUpperCase()).toList();
+        // System.out.println("Test : "+result);
 
+        // 3. Find the sum
+        List<Integer> numbers2 = Arrays.asList(4, 7, 2, 9);
+        int sum = numbers.stream().mapToInt(n -> n).sum();
+        System.out.println("Sum : " + sum);
 
-     }
+        // 4. Keep words longer than 4 characters
+        List<String> words = Arrays.asList("stream", "code", "practice", "Java");
+        words.stream().filter(n -> n.length() > 3).forEach(System.out::println);
+
+        // 5. Find the largest number
+        List<Integer> numbers3 = Arrays.asList(12, 5, 27, 9, 18);
+        int largest = numbers3.stream()
+                .mapToInt(n -> n)
+                .max()
+                .orElseThrow();
+        System.out.println("Largest : " + largest);
+
+        // 68. Group Employees by Department and Calculate Average Salary
+
+        List<Employee> employees = List.of(
+                new Employee("Alice", "HR", 50000),
+                new Employee("Bob", "IT", 60000),
+                new Employee("Charlie", "HR", 55000));
+
+            
+        Map<String, Double> averageSalaries = employees.stream()
+                .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)));
+                System.out.println("Average Salaries by Department: " + averageSalaries);
+
+    }
+
+    /**
+     * Employee
+     */
+    public record Employee(String name, String department, double salary) {
+
+    }
 }
