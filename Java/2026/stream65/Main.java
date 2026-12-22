@@ -894,99 +894,120 @@ public class Main {
         // day 26 : going one
         // day 27 : going on
         // 30. Merge Two Lists into a Single List
-        List<Integer> list1 = List.of(1, 2, 3);
-        List<Integer> list2 = List.of(4, 5, 6, 3, 2, 1);
+        // List<Integer> list1 = List.of(1, 2, 3);
+        // List<Integer> list2 = List.of(4, 5, 6, 3, 2, 1);
         // List<Integer>
         // mergeList=Stream.concat(list1,list2).collect(Collectors.toList());
 
         // System.out.println("MergeList : "+mergeList);
 
         // 31. Find the Intersection of Two Lists
-        List<Integer> interSectionList = list1.stream().filter(list2::contains).toList();
+        // List<Integer> interSectionList = list1.stream().filter(list2::contains).toList();
         // System.out.println("Intersection List : "+interSectionList);
         // 32: Find the Union of Two Lists
-        List<Integer> unionList = Stream.concat(list1.stream(), list2.stream()).distinct().toList();
+        // List<Integer> unionList = Stream.concat(list1.stream(), list2.stream()).distinct().toList();
         // System.out.println("Union List : "+unionList);
 
         // 33.
-        List<Integer> difference = list1.stream().filter(n -> !list2.contains(n)).toList();
+        // List<Integer> difference = list1.stream().filter(n -> !list2.contains(n)).toList();
         // System.out.println("difference : "+difference);
         // 34. Count the Occurrences of Each Element in a List
-        List<String> words = List.of("apple", "banana", "apple", "orange");
-        Map<String, Long> occurrences = words.stream().collect(Collectors.groupingBy(s -> s, Collectors.counting()));
+        // List<String> words = List.of("apple", "banana", "apple", "orange");
+        // Map<String, Long> occurrences = words.stream().collect(Collectors.groupingBy(s -> s, Collectors.counting()));
         // System.out.println("Occurrences: " + occurrences);
         // 35. Find the Longest Word in a List
-        String longestWord = words.stream().max(Comparator.comparingInt(String::length)).orElse("");
-        ;
+        // String longestWord = words.stream().max(Comparator.comparingInt(String::length)).orElse("");
+        // ;
         // System.out.println("Longest Word : "+ longestWord);
         // 36 . Find longest length
-        int longestLength = words.stream().mapToInt(String::length).max().orElse(0);
+        // int longestLength = words.stream().mapToInt(String::length).max().orElse(0);
         // System.out.println("Longest Length : "+ longestLength);
         // 36. Count the Occurrences of Each Word in a String
-        String input = "hello world hello";
-        Map<String, Long> wordCounts = Arrays.stream(input.split(" "))
-                .collect(Collectors.groupingBy(
-                        word -> word,
-                        Collectors.counting()));
+        // String input = "hello world hello";
+        // Map<String, Long> wordCounts = Arrays.stream(input.split(" "))
+        //         .collect(Collectors.groupingBy(
+        //                 word -> word,
+        //                 Collectors.counting()));
 
         // Day 28
         // 35. Count the Occurrences of Each Character in a String
-        String input1 = "hello";
-        Map<Character, Long> charCounts = input1.chars().mapToObj(ch -> (char) ch)
-                .collect(Collectors.groupingBy(c -> c, Collectors.counting()));
+        // String input1 = "hello";
+        // Map<Character, Long> charCounts = input1.chars().mapToObj(ch -> (char) ch)
+        //         .collect(Collectors.groupingBy(c -> c, Collectors.counting()));
         // System.out.println("Each Character Count"+charCounts);
 
         // 37. Count the Occurrences of Each Vowel in a String
-        String input3 = "hello 3 world 4";
+        // String input3 = "hello 3 world 4";
         // Map<Character, Long> vowelCounts = input3.chars()
         // .mapToObj(c -> (char)
         // c).filter(c->"aeiou".contains(String.valueOf(c))).collect(Collectors.groupingBy(id->id,Collectors.counting()));
         // System.out.println("Vowels Count"+vowelCounts);
 
         // 38. Count the Occurrences of Each Digit in a String
-        Map<Character, Long> occurrencesOfDigit = input3.chars()
-                .mapToObj(c -> (char) c).filter(Character::isDigit)
-                .collect(Collectors.groupingBy(id -> id, Collectors.counting()));
+        // Map<Character, Long> occurrencesOfDigit = input3.chars()
+        //         .mapToObj(c -> (char) c).filter(Character::isDigit)
+        //         .collect(Collectors.groupingBy(id -> id, Collectors.counting()));
         // System.out.println("Occurence Digit Count"+ occurrencesOfDigit);
 
         // 39. Reverse a List Using Streams
 
-        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
-        int n = numbers.size();
+        // List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        // int n = numbers.size();
         // List<Integer> reverseNumbers=numbers.reversed();
-        List<Integer> revIntegers = IntStream.range(0, numbers.size()).mapToObj(i -> numbers.get(n - 1 - i))
-                .collect(Collectors.toList());
-        System.out.println(revIntegers);
+        // List<Integer> revIntegers = IntStream.range(0, numbers.size()).mapToObj(i -> numbers.get(n - 1 - i))
+        //         .collect(Collectors.toList());
+        // System.out.println(revIntegers);
         // 40. Reverse a String Using Streams
 
-        String input5 = "hello";
+        // String input5 = "hello";
         // using stream
-        String reversed = input5.chars().mapToObj(c -> String.valueOf((char) c)).reduce("", (a, b) -> b + a);
-        System.out.println("Reverses String : " + reversed);
+        // String reversed = input5.chars().mapToObj(c -> String.valueOf((char) c)).reduce("", (a, b) -> b + a);
+        // System.out.println("Reverses String : " + reversed);
 
         // Day 29
 
-        // Day-20 
-        // 14 Dec
+        // Day-20 - 14 Dec
         // 41. Find the Most Frequent Element in a List
-        List<String> words1 = List.of("apple", "banana", "apple", "orange", "banana", "apple");
-String mostFrequent = words.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().stream()
-.max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
-System.out.println("MostFrequent Words : "+mostFrequent);
+        // List<String> words1 = List.of("apple", "banana", "apple", "orange", "banana", "apple");
+        // String mostFrequent = words.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().stream()
+        // .max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+        // System.out.println("MostFrequent Words : "+mostFrequent);
 
  // 43. Find the First Non-Repeated Character in a String
 
 // Solution:
 
-String input12 = "hello";
-Character firstNonRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()==1)
-    .map(Map.Entry::getKey).findFirst().orElse(null);
-System.out.println("First Non-Repeated Character: " + firstNonRepeated);
+// String input12 = "hello";
+// Character firstNonRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()==1)
+//     .map(Map.Entry::getKey).findFirst().orElse(null);
+// System.out.println("First Non-Repeated Character: " + firstNonRepeated);
 
 // 44 . 44. Find the First Repeated Character in a String
-Character firstRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()>1)
-    .map(Map.Entry::getKey).findFirst().orElse(null);
-System.out.println("First Non-Repeated Character: " + firstRepeated);
+// Character firstRepeated = input12.chars().mapToObj(c->(char) c).collect(Collectors.groupingBy(c->c,LinkedHashMap::new ,Collectors.counting())).entrySet().stream().filter(entry->entry.getValue()>1)
+//     .map(Map.Entry::getKey).findFirst().orElse(null);
+// System.out.println("First Non-Repeated Character: " + firstRepeated);
+
+// 45 . 45. Check if a String is a Palindrome
+
+    // String input = "madam";
+    // int n1=input.length();
+    //  boolean isPalindrome=IntStream.range(0,n1/2).allMatch(
+    //     i-> input.charAt(i) == input.charAt(n1-1-i)
+    //  );
+
+    //  System.out.println("Is Palindrome : "+isPalindrome);
+
+    //  46. Find All Anagrams of a String from a List
+
+        // List<String> words = List.of("listen", "silent", "enlist", "google", "inlets");
+        // String target = "silent";
+        // List<String> anagrams=words.stream().filter(word->Arrays.equals(word.chars().sorted().toArray(),
+        //  target.chars().sorted().toArray())).toList();
+
+        // System.out.println("Is  Anagrams : "+anagrams);
+
+     //
+
 
 
         

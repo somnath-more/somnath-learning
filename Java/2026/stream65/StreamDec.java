@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -12,6 +13,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+
+import org.w3c.dom.Text;
 
 public class StreamDec {
     public static void main(String[] args) {
@@ -134,11 +137,11 @@ public class StreamDec {
         // 3. Find the sum
         List<Integer> numbers2 = Arrays.asList(4, 7, 2, 9);
         int sum = numbers.stream().mapToInt(n -> n).sum();
-        System.out.println("Sum : " + sum);
+        // System.out.println("Sum : " + sum);
 
         // 4. Keep words longer than 4 characters
         List<String> words = Arrays.asList("stream", "code", "practice", "Java");
-        words.stream().filter(n -> n.length() > 3).forEach(System.out::println);
+        // words.stream().filter(n -> n.length() > 3).forEach(System.out::println);
 
         // 5. Find the largest number
         List<Integer> numbers3 = Arrays.asList(12, 5, 27, 9, 18);
@@ -146,21 +149,74 @@ public class StreamDec {
                 .mapToInt(n -> n)
                 .max()
                 .orElseThrow();
-        System.out.println("Largest : " + largest);
+        // System.out.println("Largest : " + largest);
 
         // 68. Group Employees by Department and Calculate Average Salary
 
-        List<Employee> employees = List.of(
-                new Employee("Alice", "HR", 50000),
-                new Employee("Bob", "IT", 60000),
-                new Employee("Charlie", "HR", 55000));
+        // List<Employee> employees = List.of(
+        //         new Employee("Alice", "HR", 50000),
+        //         new Employee("Bob", "IT", 60000),
+        //         new Employee("Charlie", "HR", 55000));
 
             
-        Map<String, Double> averageSalaries = employees.stream()
-                .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)));
-                System.out.println("Average Salaries by Department: " + averageSalaries);
+        // Map<String, Double> averageSalaries = employees.stream()
+        //         .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)));
+        //         System.out.println("Average Salaries by Department: " + averageSalaries);
 
-    }
+    // day 38
+//     68. Group Employees by Department and Calculate Average Salary
+        // List<Employee> employees1 = List.of(
+        // new Employee("Alice", "HR", 50000),
+        // new Employee("Bob", "IT", 60000),
+        // new Employee("Charlie", "HR", 55000)
+        // );
+        // employees1.stream()
+        // .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)))
+        // .forEach((department, avgSalary) -> System.out.println("Department: " + department + ", Average Salary: " + avgSalary));        
+
+        // 69. Find the Employee with the Highest Salary in Each Department
+        // employees1.stream()
+        // .collect(Collectors.groupingBy(Employee::department, Collectors.maxBy(Comparator.comparingDouble(Employee::salary))))
+        // .forEach((department, employee) -> System.out.println("Department: " + department + ", Employee with Highest Salary: " + employee.orElse(null)));       
+
+        // 70. Create a Custom Collector to Concatenate Employee Names
+        // String concatenatedNames = employees1.stream()
+        // .map(emp->emp.name).collect(Collectors.joining(","));
+
+        // System.out.println("ConcatedNames : "+concatenatedNames);
+
+        // 71:  Find the Top N Highest-Paid Employees
+//        List<Employee> employees = List.of(
+//         new Employee("Alice", "HR", 50000),
+//         new Employee("Bob", "IT", 60000),
+//         new Employee("Charlie", "HR", 55000)
+//         );
+//         List<Employee> employees2=
+//         employees.stream().sorted(Comparator.comparingDouble(Employee::salary).reversed()).limit(3).toList();
+//         System.out.println("Top Employee 2 : "+employees2);
+
+//       70. Find the Top N Most Frequent Words in a Text File
+          Path path = Paths.get("sample.txt");
+         try (Stream<String> lines = Files.lines(path)){ {
+                List<String> topNWords = lines
+                .flatMap(line->Arrays.stream(line.split("")))
+                .collect(Collectors.groupingBy(s->s,Collectors.counting()))
+                .entrySet().stream()
+                .sorted(Map.Entry.<String,Long>comparingByValue().reversed())
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+
+            System.out.println("Top 3 words :"+topNWords);
+
+              }
+
+
+        }catch(IOException e){
+                System.out.println("Exception : "+e);
+
+        }
+}
 
     /**
      * Employee
