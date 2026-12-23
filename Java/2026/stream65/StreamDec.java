@@ -197,25 +197,62 @@ public class StreamDec {
 
 //       70. Find the Top N Most Frequent Words in a Text File
           Path path = Paths.get("sample.txt");
-         try (Stream<String> lines = Files.lines(path)){ {
-                List<String> topNWords = lines
-                .flatMap(line->Arrays.stream(line.split("")))
-                .collect(Collectors.groupingBy(s->s,Collectors.counting()))
-                .entrySet().stream()
-                .sorted(Map.Entry.<String,Long>comparingByValue().reversed())
-                .limit(3)
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toList());
+        //  try (Stream<String> lines = Files.lines(path)){ {
+        //         List<String> topNWords = lines
+        //         .flatMap(line->Arrays.stream(line.split("")))
+        //         .collect(Collectors.groupingBy(s->s,Collectors.counting()))
+        //         .entrySet().stream()
+        //         .sorted(Map.Entry.<String,Long>comparingByValue().reversed())
+        //         .limit(3)
+        //         .map(Map.Entry::getKey)
+        //         .collect(Collectors.toList());
 
-            System.out.println("Top 3 words :"+topNWords);
+        //     System.out.println("Top 3 words :"+topNWords);
 
-              }
+        //       }
 
 
-        }catch(IOException e){
-                System.out.println("Exception : "+e);
+        // }catch(IOException e){
+        //         System.out.println("Exception : "+e);
 
-        }
+        // }
+
+        // Day 39
+        // String Manipulation Questions (71–80)
+        // 71. Remove All Vowels from a String (aeiou)
+        //   String input = "hello world";
+        //   String result = input.chars().filter(c -> !"aeiou".contains(String.valueOf((char)c)))
+        //   .mapToObj( c -> String.valueOf((char)c))
+        //   .collect(Collectors.joining(""));
+        //   System.out.println("Result :"+ result);
+          
+        // 72. Remove All Consonants from a String
+        //   String input = "hello world";
+        //    String result = input.chars().filter(c -> "aeiou".contains(String.valueOf((char)c)))
+        //   .mapToObj( c -> String.valueOf((char)c))
+        //   .collect(Collectors.joining(""));
+        //   System.out.println("Result :"+ result);
+          
+        // 73. Remove All Digits from a String
+        // String input = "hello 123 world";
+        //    String result = input.chars().filter(c -> !Character.isDigit(c))
+        //   .mapToObj( c -> String.valueOf((char)c))
+        //   .collect(Collectors.joining(""));
+        //   System.out.println("Result :"+ result);
+        //    74. Remove All Special Characters from a String
+        // String input = "hello @world!";
+        //    String result = input.chars()
+        //   .filter(c -> Character.isLetterOrDigit(c) || Character.isWhitespace(c)  )
+        //   .mapToObj( c -> String.valueOf((char)c))
+        //   .collect(Collectors.joining(""));
+        //   System.out.println("Result :"+ result);
+        // 75. Extract All Digits from a String and Sum Them
+        String input = "hello 123 world 456";
+        int result = input.chars()
+          .filter(c -> Character.isDigit(c) )
+          .map(Character::getNumericValue)
+          .sum();
+          System.out.println("Result :"+ result);
 }
 
     /**
