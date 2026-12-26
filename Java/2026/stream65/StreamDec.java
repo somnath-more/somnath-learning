@@ -8,8 +8,10 @@ import java.util.Comparator;
 import java.util.DoubleSummaryStatistics;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 import java.util.function.Function;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -119,36 +121,36 @@ public class StreamDec {
         // System.out.println("Numbers :"+resultNumbers);
 
         // 67. Use Custom Collectors to Calculate Statistics
-        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        // List<Integer> numbers = List.of(1, 2, 3, 4, 5);
         // DoubleSummaryStatistics stats =
         // numbers.stream().collect(Collectors.summarizingDouble(Integer::intValue));
         // System.out.println("Stats: "+stats);
 
         // Day :35
         // 1. Print even numbers
-        List<Integer> numbers1 = Arrays.asList(3, 8, 1, 6, 10, 5);
+        // List<Integer> numbers1 = Arrays.asList(3, 8, 1, 6, 10, 5);
         // List<Integer> result= numbers1.stream().filter(n->n%2==0).toList();
         // System.out.println("Test : "+result);
         // 2. Convert names to uppercase
-        List<String> names = Arrays.asList("Maya", "Ravi", "Lina");
+        // List<String> names = Arrays.asList("Maya", "Ravi", "Lina");
         // List<Integer> result= names.stream().map(n->n.toUpperCase()).toList();
         // System.out.println("Test : "+result);
 
         // 3. Find the sum
-        List<Integer> numbers2 = Arrays.asList(4, 7, 2, 9);
-        int sum = numbers.stream().mapToInt(n -> n).sum();
+        // List<Integer> numbers2 = Arrays.asList(4, 7, 2, 9);
+        // int sum = numbers.stream().mapToInt(n -> n).sum();
         // System.out.println("Sum : " + sum);
 
         // 4. Keep words longer than 4 characters
-        List<String> words = Arrays.asList("stream", "code", "practice", "Java");
+        // List<String> words = Arrays.asList("stream", "code", "practice", "Java");
         // words.stream().filter(n -> n.length() > 3).forEach(System.out::println);
 
         // 5. Find the largest number
-        List<Integer> numbers3 = Arrays.asList(12, 5, 27, 9, 18);
-        int largest = numbers3.stream()
-                .mapToInt(n -> n)
-                .max()
-                .orElseThrow();
+        // List<Integer> numbers3 = Arrays.asList(12, 5, 27, 9, 18);
+        // int largest = numbers3.stream()
+        //         .mapToInt(n -> n)
+        //         .max()
+        //         .orElseThrow();
         // System.out.println("Largest : " + largest);
 
         // 68. Group Employees by Department and Calculate Average Salary
@@ -196,7 +198,7 @@ public class StreamDec {
 //         System.out.println("Top Employee 2 : "+employees2);
 
 //       70. Find the Top N Most Frequent Words in a Text File
-          Path path = Paths.get("sample.txt");
+        //   Path path = Paths.get("sample.txt");
         //  try (Stream<String> lines = Files.lines(path)){ {
         //         List<String> topNWords = lines
         //         .flatMap(line->Arrays.stream(line.split("")))
@@ -247,12 +249,79 @@ public class StreamDec {
         //   .collect(Collectors.joining(""));
         //   System.out.println("Result :"+ result);
         // 75. Extract All Digits from a String and Sum Them
-        String input = "hello 123 world 456";
-        int result = input.chars()
-          .filter(c -> Character.isDigit(c) )
-          .map(Character::getNumericValue)
-          .sum();
-          System.out.println("Result :"+ result);
+        // String input = "hello 123 world 456";
+        // int result = input.chars()
+        //   .filter(c -> Character.isDigit(c) )
+        //   .map(Character::getNumericValue)
+        //   .sum();
+        //   System.out.println("Result :"+ result);
+
+        // Day 40
+        // 76. Count the Number of Words Starting with a Specific Letter
+    //     String input = "apple banana apricot cherry avocado aloch";
+    //     char specificLetter = 'a';
+    //    long countMax= Arrays.stream(input.split(" ")).filter(s->s.startsWith(String.valueOf(specificLetter))).count();
+    //   System.out.println("Count Max : "+countMax);
+
+        // 77. Find the Longest Word in a List of Strings
+        // List<String> words = List.of("apple", "banana", "apricot", "cherry", "avocado");
+        // String longestWord = words.stream().max(Comparator.comparingInt(String::length)).orElse(null);
+        // System.out.println("Longest Word :" + longestWord);
+        // 78. Find the Shortest Word in a List of Strings
+        //    String shortestWord = words.stream().min(Comparator.comparingInt(String::length)).orElse(null);
+        // System.out.println("Shortest Word :" + shortestWord);
+
+        // 79. Count the Number of Unique Characters in a String
+        // String input11 = "hello world";
+        //  long uniqueCharCount =  Arrays.stream(input11.split(" ")).flatMapToInt(String::chars).distinct().count();
+        // System.out.println("Unique Char Count : "+uniqueCharCount);
+        // 80. Reverse the Order of Words in a String
+        // String input12 = "hello world this is a test";
+        // String reversedWords = Arrays.stream(input12.split(" ")).reduce((a, b) -> b + " " + a).orElse("");
+        // System.out.println("Reversed Words : " + reversedWords);
+        // stringbuilder
+        // String reversedWords1 = Arrays.stream(input12.split(" ")).map(StringBuilder::new).map(StringBuilder::reverse).collect(Collectors.joining(" "));
+        // System.out.println("Reversed Words : "+reversedWords1);
+
+        // day 42
+        // 81. Find the First Non-Repeated Character in a String
+        String input13 = "swiss";
+       Optional<String> firstNRC=  Arrays.stream(input13.split("")).filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
+       System.out.println(firstNRC.get());
+        // 82. Find the Last Non-Repeated Character in a String
+        // String input14 = "swiss";
+          Optional<String> lastNRC=  Arrays.stream(input13.split("")).sorted(Comparator.reverseOrder()).filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
+       System.out.println(lastNRC.get());
+        // 83. Find the Most Frequent Character in a String
+        String input15 = "hello world";
+         Map<String,Long> mp= Arrays.stream(input15.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
+         System.out.println("Mp"+mp);
+         mp.entrySet().stream().max(Map.Entry.comparingByValue()).ifPresent(entry->
+            System.out.println(("Most frequent: " + entry.getKey()
+            + " = " + entry.getValue())));
+         
+
+
+
+        // 84. Find the Least Frequent Character in a String
+        // String input16 = "hello world";
+         mp.entrySet().stream().min(Map.Entry.comparingByValue()).ifPresent(entry->
+            System.out.println(("Most frequent: " + entry.getKey()
+            + " = " + entry.getValue())));
+        // dont read above file and give , give unique
+        // 85. Find the First Repeated Character in a String
+        String input17 = "swiss";
+        Optional<String> firstRC=  Arrays.stream(input17.split("")).filter(c -> input17.indexOf(c) != input17.lastIndexOf(c)).findFirst();
+        System.out.println("First Repeated Character : "+firstRC.get());
+
+
+   
+
+         
+            
+
+
+
 }
 
     /**
