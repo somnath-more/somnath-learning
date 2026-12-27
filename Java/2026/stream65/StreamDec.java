@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.KeyStore.Entry;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.DoubleSummaryStatistics;
@@ -148,38 +149,42 @@ public class StreamDec {
         // 5. Find the largest number
         // List<Integer> numbers3 = Arrays.asList(12, 5, 27, 9, 18);
         // int largest = numbers3.stream()
-        //         .mapToInt(n -> n)
-        //         .max()
-        //         .orElseThrow();
+        // .mapToInt(n -> n)
+        // .max()
+        // .orElseThrow();
         // System.out.println("Largest : " + largest);
 
         // 68. Group Employees by Department and Calculate Average Salary
 
         // List<Employee> employees = List.of(
-        //         new Employee("Alice", "HR", 50000),
-        //         new Employee("Bob", "IT", 60000),
-        //         new Employee("Charlie", "HR", 55000));
+        // new Employee("Alice", "HR", 50000),
+        // new Employee("Bob", "IT", 60000),
+        // new Employee("Charlie", "HR", 55000));
 
-            
         // Map<String, Double> averageSalaries = employees.stream()
-        //         .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)));
-        //         System.out.println("Average Salaries by Department: " + averageSalaries);
+        // .collect(Collectors.groupingBy(Employee::department,
+        // Collectors.averagingDouble(Employee::salary)));
+        // System.out.println("Average Salaries by Department: " + averageSalaries);
 
-    // day 38
-//     68. Group Employees by Department and Calculate Average Salary
+        // day 38
+        // 68. Group Employees by Department and Calculate Average Salary
         // List<Employee> employees1 = List.of(
         // new Employee("Alice", "HR", 50000),
         // new Employee("Bob", "IT", 60000),
         // new Employee("Charlie", "HR", 55000)
         // );
         // employees1.stream()
-        // .collect(Collectors.groupingBy(Employee::department, Collectors.averagingDouble(Employee::salary)))
-        // .forEach((department, avgSalary) -> System.out.println("Department: " + department + ", Average Salary: " + avgSalary));        
+        // .collect(Collectors.groupingBy(Employee::department,
+        // Collectors.averagingDouble(Employee::salary)))
+        // .forEach((department, avgSalary) -> System.out.println("Department: " +
+        // department + ", Average Salary: " + avgSalary));
 
         // 69. Find the Employee with the Highest Salary in Each Department
         // employees1.stream()
-        // .collect(Collectors.groupingBy(Employee::department, Collectors.maxBy(Comparator.comparingDouble(Employee::salary))))
-        // .forEach((department, employee) -> System.out.println("Department: " + department + ", Employee with Highest Salary: " + employee.orElse(null)));       
+        // .collect(Collectors.groupingBy(Employee::department,
+        // Collectors.maxBy(Comparator.comparingDouble(Employee::salary))))
+        // .forEach((department, employee) -> System.out.println("Department: " +
+        // department + ", Employee with Highest Salary: " + employee.orElse(null)));
 
         // 70. Create a Custom Collector to Concatenate Employee Names
         // String concatenatedNames = employees1.stream()
@@ -187,142 +192,184 @@ public class StreamDec {
 
         // System.out.println("ConcatedNames : "+concatenatedNames);
 
-        // 71:  Find the Top N Highest-Paid Employees
-//        List<Employee> employees = List.of(
-//         new Employee("Alice", "HR", 50000),
-//         new Employee("Bob", "IT", 60000),
-//         new Employee("Charlie", "HR", 55000)
-//         );
-//         List<Employee> employees2=
-//         employees.stream().sorted(Comparator.comparingDouble(Employee::salary).reversed()).limit(3).toList();
-//         System.out.println("Top Employee 2 : "+employees2);
+        // 71: Find the Top N Highest-Paid Employees
+        // List<Employee> employees = List.of(
+        // new Employee("Alice", "HR", 50000),
+        // new Employee("Bob", "IT", 60000),
+        // new Employee("Charlie", "HR", 55000)
+        // );
+        // List<Employee> employees2=
+        // employees.stream().sorted(Comparator.comparingDouble(Employee::salary).reversed()).limit(3).toList();
+        // System.out.println("Top Employee 2 : "+employees2);
 
-//       70. Find the Top N Most Frequent Words in a Text File
-        //   Path path = Paths.get("sample.txt");
-        //  try (Stream<String> lines = Files.lines(path)){ {
-        //         List<String> topNWords = lines
-        //         .flatMap(line->Arrays.stream(line.split("")))
-        //         .collect(Collectors.groupingBy(s->s,Collectors.counting()))
-        //         .entrySet().stream()
-        //         .sorted(Map.Entry.<String,Long>comparingByValue().reversed())
-        //         .limit(3)
-        //         .map(Map.Entry::getKey)
-        //         .collect(Collectors.toList());
+        // 70. Find the Top N Most Frequent Words in a Text File
+        // Path path = Paths.get("sample.txt");
+        // try (Stream<String> lines = Files.lines(path)){ {
+        // List<String> topNWords = lines
+        // .flatMap(line->Arrays.stream(line.split("")))
+        // .collect(Collectors.groupingBy(s->s,Collectors.counting()))
+        // .entrySet().stream()
+        // .sorted(Map.Entry.<String,Long>comparingByValue().reversed())
+        // .limit(3)
+        // .map(Map.Entry::getKey)
+        // .collect(Collectors.toList());
 
-        //     System.out.println("Top 3 words :"+topNWords);
+        // System.out.println("Top 3 words :"+topNWords);
 
-        //       }
-
+        // }
 
         // }catch(IOException e){
-        //         System.out.println("Exception : "+e);
+        // System.out.println("Exception : "+e);
 
         // }
 
         // Day 39
         // String Manipulation Questions (71–80)
         // 71. Remove All Vowels from a String (aeiou)
-        //   String input = "hello world";
-        //   String result = input.chars().filter(c -> !"aeiou".contains(String.valueOf((char)c)))
-        //   .mapToObj( c -> String.valueOf((char)c))
-        //   .collect(Collectors.joining(""));
-        //   System.out.println("Result :"+ result);
-          
+        // String input = "hello world";
+        // String result = input.chars().filter(c ->
+        // !"aeiou".contains(String.valueOf((char)c)))
+        // .mapToObj( c -> String.valueOf((char)c))
+        // .collect(Collectors.joining(""));
+        // System.out.println("Result :"+ result);
+
         // 72. Remove All Consonants from a String
-        //   String input = "hello world";
-        //    String result = input.chars().filter(c -> "aeiou".contains(String.valueOf((char)c)))
-        //   .mapToObj( c -> String.valueOf((char)c))
-        //   .collect(Collectors.joining(""));
-        //   System.out.println("Result :"+ result);
-          
+        // String input = "hello world";
+        // String result = input.chars().filter(c ->
+        // "aeiou".contains(String.valueOf((char)c)))
+        // .mapToObj( c -> String.valueOf((char)c))
+        // .collect(Collectors.joining(""));
+        // System.out.println("Result :"+ result);
+
         // 73. Remove All Digits from a String
         // String input = "hello 123 world";
-        //    String result = input.chars().filter(c -> !Character.isDigit(c))
-        //   .mapToObj( c -> String.valueOf((char)c))
-        //   .collect(Collectors.joining(""));
-        //   System.out.println("Result :"+ result);
-        //    74. Remove All Special Characters from a String
+        // String result = input.chars().filter(c -> !Character.isDigit(c))
+        // .mapToObj( c -> String.valueOf((char)c))
+        // .collect(Collectors.joining(""));
+        // System.out.println("Result :"+ result);
+        // 74. Remove All Special Characters from a String
         // String input = "hello @world!";
-        //    String result = input.chars()
-        //   .filter(c -> Character.isLetterOrDigit(c) || Character.isWhitespace(c)  )
-        //   .mapToObj( c -> String.valueOf((char)c))
-        //   .collect(Collectors.joining(""));
-        //   System.out.println("Result :"+ result);
+        // String result = input.chars()
+        // .filter(c -> Character.isLetterOrDigit(c) || Character.isWhitespace(c) )
+        // .mapToObj( c -> String.valueOf((char)c))
+        // .collect(Collectors.joining(""));
+        // System.out.println("Result :"+ result);
         // 75. Extract All Digits from a String and Sum Them
         // String input = "hello 123 world 456";
         // int result = input.chars()
-        //   .filter(c -> Character.isDigit(c) )
-        //   .map(Character::getNumericValue)
-        //   .sum();
-        //   System.out.println("Result :"+ result);
+        // .filter(c -> Character.isDigit(c) )
+        // .map(Character::getNumericValue)
+        // .sum();
+        // System.out.println("Result :"+ result);
 
         // Day 40
         // 76. Count the Number of Words Starting with a Specific Letter
-    //     String input = "apple banana apricot cherry avocado aloch";
-    //     char specificLetter = 'a';
-    //    long countMax= Arrays.stream(input.split(" ")).filter(s->s.startsWith(String.valueOf(specificLetter))).count();
-    //   System.out.println("Count Max : "+countMax);
+        // String input = "apple banana apricot cherry avocado aloch";
+        // char specificLetter = 'a';
+        // long countMax= Arrays.stream(input.split("
+        // ")).filter(s->s.startsWith(String.valueOf(specificLetter))).count();
+        // System.out.println("Count Max : "+countMax);
 
         // 77. Find the Longest Word in a List of Strings
-        // List<String> words = List.of("apple", "banana", "apricot", "cherry", "avocado");
-        // String longestWord = words.stream().max(Comparator.comparingInt(String::length)).orElse(null);
+        // List<String> words = List.of("apple", "banana", "apricot", "cherry",
+        // "avocado");
+        // String longestWord =
+        // words.stream().max(Comparator.comparingInt(String::length)).orElse(null);
         // System.out.println("Longest Word :" + longestWord);
         // 78. Find the Shortest Word in a List of Strings
-        //    String shortestWord = words.stream().min(Comparator.comparingInt(String::length)).orElse(null);
+        // String shortestWord =
+        // words.stream().min(Comparator.comparingInt(String::length)).orElse(null);
         // System.out.println("Shortest Word :" + shortestWord);
 
         // 79. Count the Number of Unique Characters in a String
         // String input11 = "hello world";
-        //  long uniqueCharCount =  Arrays.stream(input11.split(" ")).flatMapToInt(String::chars).distinct().count();
+        // long uniqueCharCount = Arrays.stream(input11.split("
+        // ")).flatMapToInt(String::chars).distinct().count();
         // System.out.println("Unique Char Count : "+uniqueCharCount);
         // 80. Reverse the Order of Words in a String
         // String input12 = "hello world this is a test";
-        // String reversedWords = Arrays.stream(input12.split(" ")).reduce((a, b) -> b + " " + a).orElse("");
+        // String reversedWords = Arrays.stream(input12.split(" ")).reduce((a, b) -> b +
+        // " " + a).orElse("");
         // System.out.println("Reversed Words : " + reversedWords);
         // stringbuilder
-        // String reversedWords1 = Arrays.stream(input12.split(" ")).map(StringBuilder::new).map(StringBuilder::reverse).collect(Collectors.joining(" "));
+        // String reversedWords1 = Arrays.stream(input12.split("
+        // ")).map(StringBuilder::new).map(StringBuilder::reverse).collect(Collectors.joining("
+        // "));
         // System.out.println("Reversed Words : "+reversedWords1);
 
         // day 42
         // 81. Find the First Non-Repeated Character in a String
         String input13 = "swiss";
-       Optional<String> firstNRC=  Arrays.stream(input13.split("")).filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
-       System.out.println(firstNRC.get());
+        Optional<String> firstNRC = Arrays.stream(input13.split(""))
+                .filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
+        System.out.println(firstNRC.get());
         // 82. Find the Last Non-Repeated Character in a String
         // String input14 = "swiss";
-          Optional<String> lastNRC=  Arrays.stream(input13.split("")).sorted(Comparator.reverseOrder()).filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
-       System.out.println(lastNRC.get());
+        Optional<String> lastNRC = Arrays.stream(input13.split("")).sorted(Comparator.reverseOrder())
+                .filter(c -> input13.indexOf(c) == input13.lastIndexOf(c)).findFirst();
+        System.out.println(lastNRC.get());
         // 83. Find the Most Frequent Character in a String
         String input15 = "hello world";
-         Map<String,Long> mp= Arrays.stream(input15.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
-         System.out.println("Mp"+mp);
-         mp.entrySet().stream().max(Map.Entry.comparingByValue()).ifPresent(entry->
-            System.out.println(("Most frequent: " + entry.getKey()
-            + " = " + entry.getValue())));
-         
-
-
+        Map<String, Long> mp = Arrays.stream(input15.split(""))
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        System.out.println("Mp" + mp);
+        mp.entrySet().stream().max(Map.Entry.comparingByValue())
+                .ifPresent(entry -> System.out.println(("Most frequent: " + entry.getKey()
+                        + " = " + entry.getValue())));
 
         // 84. Find the Least Frequent Character in a String
         // String input16 = "hello world";
-         mp.entrySet().stream().min(Map.Entry.comparingByValue()).ifPresent(entry->
-            System.out.println(("Most frequent: " + entry.getKey()
-            + " = " + entry.getValue())));
+        mp.entrySet().stream().min(Map.Entry.comparingByValue())
+                .ifPresent(entry -> System.out.println(("Most frequent: " + entry.getKey()
+                        + " = " + entry.getValue())));
         // dont read above file and give , give unique
         // 85. Find the First Repeated Character in a String
         String input17 = "swiss";
-        Optional<String> firstRC=  Arrays.stream(input17.split("")).filter(c -> input17.indexOf(c) != input17.lastIndexOf(c)).findFirst();
-        System.out.println("First Repeated Character : "+firstRC.get());
+        Optional<String> firstRC = Arrays.stream(input17.split(""))
+                .filter(c -> input17.indexOf(c) != input17.lastIndexOf(c)).findFirst();
+        System.out.println("First Repeated Character : " + firstRC.get());
 
+        // Day 43
+        // give medium and unique questions dont read above file and give unique
+        // questions
+        // Q75 : change the case of each character in a string using streams
+        String input18 = "Hello World";
+        String changedCase = Arrays.stream(input18.split(""))
+                .map(c -> Character.isUpperCase(c.charAt(0)) ? c.toLowerCase() : c.toUpperCase())
+                .collect(Collectors.joining(""));
+        System.out.println("Changed Case : " + changedCase);
 
-   
+        // 76. Extract All Words from a String and Count Their Occurrences
+        String input = "hello world hello";
+        Map<String, Long> wordCounts = Arrays.stream(input.split(" "))
+                .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
+        System.out.println("Word Counts : " + wordCounts);
+        // 77. Extract All Unique Words from a String
+        List<String> list = wordCounts.entrySet().stream().filter(g -> g.getValue() == 1).map(g -> g.getKey()).toList();
+        System.out.println("List : " + list);
 
-         
-            
+        // 78. Extract All Palindromic Words from a String
 
+        String input76 = "madam racecar apple banana level";
+        List<String> list2 = Arrays.stream(input76.split(" "))
+                .filter(c -> new StringBuilder(c).reverse().toString().equals(c)).toList();
+        System.out.println("Input : " + list2);
 
+        // 79. Extract All Words Starting with a Specific Letter
 
-}
+        // Solution:
+
+        String input79 = "hello world this is a test";
+        List<String> wordsStartingWithT = Arrays.stream(input79.split(" "))
+                .filter(word -> word.startsWith("t")).toList();
+        System.out.println("Input 79 : " + wordsStartingWithT);
+        // 80. Extract All Words Ending with a Specific Letter
+        String input80 = "hello world this is a test";
+        List<String> wordsEndingWithT = Arrays.stream(input80.split(" "))
+                .filter(word -> word.startsWith("t")).toList();
+        System.out.println("Input 80 : " + wordsEndingWithT);
+
+    }
 
     /**
      * Employee
