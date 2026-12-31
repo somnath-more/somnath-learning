@@ -379,7 +379,7 @@ public class StreamDec {
                 // input.chars().filter(Character::isDigit).map(Character::getNumericValue).sum();
                 // System.out.println("Sum : "+sum);
                 // 76. Extract All Words from a String and Count Their Occurrences
-                String input = "hello world hello";
+                // String input = "hello world hello";
                 // Map<String,Long> mp= Arrays.stream(input.split(" ")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
                 // System.out.println("Result : "+mp);
 
@@ -387,22 +387,63 @@ public class StreamDec {
         //       List<String> uWords=  mp.entrySet().stream().filter(v->v.getValue()==1).map(v-> v.getKey()).collect(Collectors.toList());
                 // System.out.println("U Integers : "+uWords);
                 // 78. Extract All Palindromic Words from a String
-                List<String> palindromicWords=  Arrays.stream(input.split(" ")).filter(s->s.equals(new StringBuilder(s).reverse().toString())).toList();
-                System.out.println(" Palindromic Word : "+palindromicWords);
+                // List<String> palindromicWords=  Arrays.stream(input.split(" ")).filter(s->s.equals(new StringBuilder(s).reverse().toString())).toList();
+                // System.out.println(" Palindromic Word : "+palindromicWords);
 
                 // 79 :79. Extract All Words Starting with a Specific Letter
 
-                List<String> startingWithSpecificA=  Arrays.stream(input.split(" "))
-                .filter(s->s.startsWith("h")).distinct()
-                .toList();
+                // List<String> startingWithSpecificA=  Arrays.stream(input.split(" "))
+                // .filter(s->s.startsWith("h")).distinct()
+                // .toList();
         
-                System.out.println(" StartingWithSpecificA Word : "+startingWithSpecificA);
+                // System.out.println(" StartingWithSpecificA Word : "+startingWithSpecificA);
+
+                // 80 : 1. Find the second-highest salary
+// Given a list of employees, find the second-highest distinct salary.
+                List<Employee> employees = List.of(
+                    new Employee("Alice", "HR", 50000),
+                    new Employee("Bob", "IT", 60000),
+                    new Employee("Charlie", "HR", 55000),
+                    new Employee("David", "IT", 60000)
+                );
+
+                Optional<Double> secondHighestSalary = employees.stream()
+                    .map(Employee::salary)
+                    .distinct()
+                    .sorted(Comparator.reverseOrder())
+                    .skip(1)
+                    .findFirst();
+
+                System.out.println("Second Highest Salary: " + secondHighestSalary.orElse(null));
                  
-                
-
-
-
-
+                // 2. Count the frequency of each character
+                // Given a string, count how many times each character appears using Streams.
+                String input = "hello world";
+                Map<Character, Long> charFrequency = input.chars()
+                    .mapToObj(c -> (char) c)
+                    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+                System.out.println("Character Frequency: " + charFrequency);    
+                // 3. Find duplicate elements in a list
+                // Find all duplicate elements using Java Streams.
+                List<Integer> numbers = List.of(1, 2, 3, 2, 4, 5, 1);
+                List<Integer> duplicates = numbers.stream()
+                    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                    .entrySet().stream()
+                    .filter(entry -> entry.getValue() > 1)
+                    .map(Map.Entry::getKey)
+                    .toList();
+                System.out.println("Duplicate Elements: " + duplicates);
+//                 4. Group employees by department
+// Given an employee list, group employees based on their department.
+                Map<String, List<Employee>> employeesByDepartment = employees.stream()
+                    .collect(Collectors.groupingBy(Employee::department));
+                System.out.println("Employees by Department: " + employeesByDepartment);
+//                 5. Find the highest-paid employee in each department
+// Using Streams and Collectors, find the employee with the maximum salary in each department.
+                Map<String, Optional<Employee>> highestPaidByDepartment = employees.stream()
+                    .collect(Collectors.groupingBy(Employee::department,
+                            Collectors.maxBy(Comparator.comparingDouble(Employee::salary))));
+                System.out.println("Highest Paid Employee by Department: " + highestPaidByDepartment);
 
         }
 
